@@ -464,16 +464,8 @@
   <section id="build" aria-labelledby="build-title">
     <h2 id="build-title">Manufacturing and bring-up</h2>
     <div class="prose">
-      <p>JLCPCB fabricates the board and places the parts that can't be soldered by hand: the charger and regulator have pads underneath. The ESP32 module, LED driver, battery holder and through-hole parts are soldered by hand.</p>
-      <p>The board is brought up in stages, each checked before the next load is added:</p>
+      <p>JLCPCB fabricates and partially assembles the board, including placing the parts that can't be soldered by hand (charger and regulator have pads underneath). The ESP32 module, LED driver, battery holder, Dual MOSFET, and buzzer are soldered by hand.</p>
     </div>
-    <ol class="checklist">
-      <li><strong>Inspect</strong>Check the fine-pitch parts for bridges and confirm every polarized part's orientation. Measure each power rail for shorts to ground.</li>
-      <li><strong>USB only</strong>With the battery jumper removed, confirm the green power-good LED, about 4.4 V on the system rail and 3.3 V on the logic rail.</li>
-      <li><strong>Microcontroller</strong>Confirm the ESP32-S3 enumerates over USB and flash a test program.</li>
-      <li><strong>Battery</strong>Insert a cell, confirm the board runs from it, then confirm charging starts and ends on its own near 4.2 V.</li>
-      <li><strong>Peripherals</strong>Fit the LED driver and buzzer, and test the matrix starting at low brightness.</li>
-    </ol>
     <h3>Jumper modes and the charger fallback</h3>
     <div class="prose">
       <p>The three jumpers keep the board usable even if the charging circuit fails. In fallback mode the charger is isolated completely and the cell runs the board directly, while the protection circuit stays active.</p>
